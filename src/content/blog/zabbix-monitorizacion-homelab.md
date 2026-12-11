@@ -91,7 +91,7 @@ He hecho uno propio, *Homelab*, que es la página de inicio al entrar:
 
 ## Avisos por Telegram
 
-Zabbix trae un tipo de medio para Telegram. Uso el mismo bot que Uptime Kuma, con plantillas
+Zabbix trae un tipo de medio para Telegram. Uso el mismo bot que tenía Uptime Kuma, con plantillas
 en español para cuando aparece un problema, cuando se resuelve y cuando alguien lo comenta. Solo
 llegan los de gravedad media o superior, para no acostumbrarme a ignorarlos.
 
@@ -102,6 +102,18 @@ llegan los de gravedad media o superior, para no acostumbrarme a ignorarlos.
   y preguntarse si el dato es real antes de subir un umbral.
 - **Configurar por API** lleva un poco más al principio, pero deja todo reproducible y
   documentado.
+
+## Adiós a Uptime Kuma
+
+Con Zabbix en marcha, Uptime Kuma se había quedado con un solo monitor, el del panel, y el panel
+leía su estado para pintar una tarjeta. Mantener un contenedor para eso no tenía sentido, así que
+lo he retirado:
+
+- El chequeo del panel es ahora un **escenario web** de Zabbix contra su `/healthz`, más un ítem
+  que cuenta cuántas de sus fuentes (Proxmox, DNS, VPN…) no responden y avisa si dura diez minutos.
+- La tarjeta del panel lee la **API de Zabbix** con un usuario de solo lectura y su propio token:
+  problemas abiertos por gravedad y servidores que han dejado de mandar datos.
+- El contenedor se fue con una copia final protegida, como antes Homarr.
 
 Lo siguiente: dar de alta los equipos que no admiten agente (el router y el punto de acceso),
 con ping y SNMP donde se pueda, y probar los escenarios web para vigilar los servicios desde
