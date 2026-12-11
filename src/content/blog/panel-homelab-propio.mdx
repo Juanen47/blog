@@ -5,6 +5,7 @@ tags: ["homelab", "dashboard", "python", "proxmox", "seguridad"]
 description: "Por qué cambié Homarr por un panel hecho a medida en Python: qué muestra, qué tareas puede lanzar, cómo está protegido y qué problemas salieron por el camino."
 series: "El homelab desde cero"
 seriesOrder: 10
+updatedDate: "2026-12-11"
 ---
 
 Desde junio la página de inicio del homelab era [Homarr](/blog/homarr-dashboard/). Cumplía, pero se
@@ -30,7 +31,7 @@ La portada es una rejilla de tarjetas que se refrescan solas:
   últimas horas.
 - **Copias de seguridad**: la última copia de cada contenedor y si salió bien, y lo que queda
   libre en el disco de copias.
-- **Uptime Kuma**: el estado de cada monitor.
+- **Uptime Kuma**: el estado de cada monitor. *(Desde diciembre, Zabbix: ver la nota al final.)*
 - **AdGuard Home**: consultas del día, porcentaje bloqueado, los dominios más bloqueados y los
   clientes que más preguntan.
 - **WireGuard**: qué dispositivos están conectados y cuándo hablaron por última vez.
@@ -186,3 +187,7 @@ y su monitor en Uptime Kuma. Si alguna vez lo echo de menos, la copia sigue ahí
 La siguiente fase es leer los registros de dentro de cada contenedor (por ejemplo, el de NPMplus o
 el de fail2ban) sin tener que entrar por consola. Y, ya que el panel lo sabe todo, que sea él quien
 avise de lo que Uptime Kuma no ve, como un disco que se llena poco a poco.
+
+> ℹ Actualización (11/12/2026): Uptime Kuma se ha retirado. La tarjeta que leía sus monitores
+> ahora lee la API de [Zabbix](/blog/zabbix-monitorizacion-homelab/) con un usuario de solo
+> lectura (problemas abiertos y servidores sin datos), y es Zabbix quien vigila el panel.

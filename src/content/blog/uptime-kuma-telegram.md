@@ -5,7 +5,12 @@ tags: ["homelab", "uptime-kuma", "monitoring", "telegram"]
 description: "Cómo funciona Uptime Kuma en el homelab y cómo configurar las alertas a Telegram para saber en tiempo real si algo se cae."
 series: "El homelab desde cero"
 seriesOrder: 6
+updatedDate: "2026-12-11"
 ---
+
+> **Actualización (11/12/2026):** Uptime Kuma ya no forma parte del homelab. Lo he sustituido por
+> Zabbix, que además de saber si un servicio responde mide CPU, memoria y disco de cada contenedor.
+> Lo cuento en [Zabbix en el homelab](/blog/zabbix-monitorizacion-homelab/).
 
 De poco sirve tener servicios bien montados si no sabes cuándo se caen. 
 Uptime Kuma resuelve eso — monitorización sencilla, visual y con notificaciones 
