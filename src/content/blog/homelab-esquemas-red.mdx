@@ -1,6 +1,6 @@
 ---
 pubDate: "2026-10-24"
-updatedDate: "2026-12-11"
+updatedDate: "2026-12-23"
 title: 'El homelab en dos esquemas: la red y los servicios'
 tags: ["homelab", "networking", "proxmox", "seguridad"]
 description: "Dos diagramas para entender el homelab de un vistazo: uno sencillo con cómo entra y sale el tráfico, y otro detallado con qué corre en cada parte del servidor."
@@ -20,7 +20,7 @@ dos: uno sencillo para ver cómo encaja todo y otro con el detalle de cada parte
 <div class="diagram-scroll">
 <svg class="dg" viewBox="0 0 720 436" role="img" xmlns="http://www.w3.org/2000/svg">
   <title>Esquema sencillo de la red del homelab</title>
-  <desc>Internet arriba, con Cloudflare sirviendo la web y el blog, el acceso por VPN desde fuera y los servicios de avisos. En medio, el router con un único puerto UDP abierto para la VPN. Abajo, la red de casa con los dispositivos, el servidor Proxmox y el disco externo de copias.</desc>
+  <desc>Internet arriba, con Cloudflare sirviendo la web y el blog, el acceso por VPN desde fuera y los servicios de avisos. En medio, el router, sin ningún puerto abierto: la VPN la inicia el servidor desde dentro. Abajo, la red de casa con los dispositivos, el servidor Proxmox y el disco externo de copias.</desc>
   <defs>
     <marker id="d1-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M2 1L8 5L2 9" class="dg-mk" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -47,7 +47,7 @@ dos: uno sencillo para ver cómo encaja todo y otro con el detalle de cada parte
 
   <rect x="36" y="118" width="160" height="50" rx="8" class="dg-dev"/>
   <text class="dg-t" x="116" y="139" text-anchor="middle">Yo, fuera de casa</text>
-  <text class="dg-s" x="116" y="155" text-anchor="middle">app de WireGuard</text>
+  <text class="dg-s" x="116" y="155" text-anchor="middle">app de Tailscale</text>
 
   <rect x="524" y="118" width="160" height="50" rx="8" class="dg-ext"/>
   <text class="dg-t" x="604" y="139" text-anchor="middle">Vigilancia externa</text>
@@ -57,7 +57,7 @@ dos: uno sencillo para ver cómo encaja todo y otro con el detalle de cada parte
 
   <rect x="36" y="212" width="160" height="56" rx="8" class="dg-net"/>
   <text class="dg-t" x="116" y="236" text-anchor="middle">Router del operador</text>
-  <text class="dg-s" x="116" y="253" text-anchor="middle">1 puerto UDP (VPN)</text>
+  <text class="dg-s" x="116" y="253" text-anchor="middle">ningún puerto abierto</text>
 
   <path d="M116 168 L116 208" class="dg-a" marker-end="url(#d1-a)"/>
   <text class="dg-l" x="124" y="192">VPN cifrada</text>
@@ -89,15 +89,16 @@ dos: uno sencillo para ver cómo encaja todo y otro con el detalle de cada parte
   <path d="M496 143 L520 143" class="dg-a" marker-end="url(#d1-a)"/>
 </svg>
 </div>
-<figcaption>Quien visita la web o el blog nunca llega a casa: se queda en Cloudflare. Desde fuera, la única puerta es la VPN.</figcaption>
+<figcaption>Quien visita la web o el blog nunca llega a casa: se queda en Cloudflare. Desde fuera, la única puerta es la VPN, y la abre el propio servidor desde dentro.</figcaption>
 </figure>
 
 Hay tres caminos y no se mezclan:
 
 - **Quien lee el blog** llega a Cloudflare y ahí se acaba el viaje. La web y el blog son estáticos
   y viven en Cloudflare Pages, así que siguen en línea aunque el servidor de casa esté apagado.
-- **Yo, cuando estoy fuera**, entro por WireGuard. Es el único puerto abierto en el router, y sin
-  la clave del cliente no responde a nada.
+- **Yo, cuando estoy fuera**, entro por Tailscale. El router no tiene ningún puerto abierto: es el
+  servidor quien sale hacia fuera, y mis dispositivos se encuentran con él cifrando el tráfico de
+  extremo a extremo. Lo cuento en [este post](/blog/tailscale-acceso-remoto-cg-nat/).
 - **Dentro de casa**, los dispositivos usan el DNS del homelab y acceden a las aplicaciones
   internas sin salir a Internet.
 
@@ -112,7 +113,7 @@ que alguien de fuera se entere si deja de responder.
 <div class="diagram-scroll">
 <svg class="dg" viewBox="0 0 720 500" role="img" xmlns="http://www.w3.org/2000/svg">
   <title>Esquema detallado de los servicios del homelab</title>
-  <desc>El servidor Proxmox con tres contenedores de acceso y red (AdGuard, NPMplus y WireGuard), cuatro servicios web detrás de NPMplus (Nextcloud, el panel del homelab, Jellyfin y la monitorización con Zabbix), el host con sus discos (el externo guarda las copias, los datos de Nextcloud y las películas), y a la derecha los servicios externos: Cloudflare, Telegram, Healthchecks.io y correo.</desc>
+  <desc>El servidor Proxmox con tres contenedores de acceso y red (AdGuard, NPMplus y Tailscale), cuatro servicios web detrás de NPMplus (Nextcloud, el panel del homelab, Jellyfin y la monitorización con Zabbix), el host con sus discos (el externo guarda las copias, los datos de Nextcloud y las películas), y a la derecha los servicios externos: Cloudflare, Telegram, Healthchecks.io y correo.</desc>
   <defs>
     <marker id="d2-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M2 1L8 5L2 9" class="dg-mk" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -128,14 +129,14 @@ que alguien de fuera se entere si deja de responder.
 
   <rect x="270" y="16" width="223" height="48" rx="8" class="dg-dev"/>
   <text class="dg-t" x="381" y="36" text-anchor="middle">Fuera de casa</text>
-  <text class="dg-s" x="381" y="52" text-anchor="middle">app de WireGuard</text>
+  <text class="dg-s" x="381" y="52" text-anchor="middle">app de Tailscale</text>
 
   <path d="M108 64 L108 140" class="dg-a" marker-end="url(#d2-a)"/>
   <text class="dg-l" x="114" y="84">DNS</text>
   <path d="M250 64 L250 140" class="dg-a" marker-end="url(#d2-a)"/>
   <text class="dg-l" x="256" y="84">HTTPS</text>
   <path d="M420 64 L420 140" class="dg-a" marker-end="url(#d2-a)"/>
-  <text class="dg-l" x="426" y="84">UDP, por el router</text>
+  <text class="dg-l" x="426" y="84">VPN cifrada</text>
 
   <rect x="20" y="92" width="490" height="394" rx="12" class="dg-zone"/>
   <text class="dg-z" x="36" y="476">SERVIDOR · PROXMOX VE</text>
@@ -150,8 +151,8 @@ que alguien de fuera se entere si deja de responder.
   <text class="dg-s" x="264" y="181" text-anchor="middle">proxy + TLS</text>
 
   <rect x="348" y="144" width="145" height="50" rx="8" class="dg-net"/>
-  <text class="dg-t" x="420" y="165" text-anchor="middle">WireGuard</text>
-  <text class="dg-s" x="420" y="181" text-anchor="middle">VPN + panel</text>
+  <text class="dg-t" x="420" y="165" text-anchor="middle">Tailscale</text>
+  <text class="dg-s" x="420" y="181" text-anchor="middle">VPN · salida por casa</text>
 
   <path d="M264 194 L264 212 L89 212 L89 236" class="dg-a" marker-end="url(#d2-a)"/>
   <path d="M206 212 L206 236" class="dg-a" marker-end="url(#d2-a)"/>
@@ -226,12 +227,12 @@ Son los tres contenedores por los que pasa el tráfico antes de llegar a cualqui
 |---|---|
 | **AdGuard Home** | DNS de toda la casa. Bloquea publicidad y resuelve los nombres internos del homelab, que no existen en el DNS público |
 | **NPMplus** | Proxy inverso. Da HTTPS con certificados válidos a las aplicaciones internas |
-| **WireGuard** | La VPN para entrar desde fuera, con su panel de gestión accesible solo desde dentro |
+| **Tailscale** | La VPN para entrar desde fuera y, si quiero, salir a Internet por casa. Anuncia solo la red de casa y no abre puertos en el router |
 
 Un dispositivo de casa (o yo conectado por la VPN) pregunta primero a AdGuard, que le devuelve
 la dirección de NPMplus, y NPMplus reenvía la petición a la aplicación que toque. Así el tráfico
-interno nunca sale a Internet. Los paneles de administración (Proxmox, AdGuard, NPMplus y el de
-WireGuard) no pasan por el proxy y solo se abren desde la LAN.
+interno nunca sale a Internet. Los paneles de administración (Proxmox, AdGuard y NPMplus) no pasan
+por el proxy y solo se abren desde la LAN.
 
 ### Servicios web
 
@@ -264,8 +265,7 @@ errores de Proxmox y el resultado de cada copia llegan además por correo.
 
 ## Lo que no aparece en los esquemas
 
-Este blog es público, así que los esquemas no llevan direcciones IP, puertos (salvo que la VPN usa
-uno UDP), nombres internos ni identificadores. No es que esconderlos haga seguro el homelab, pero
+Este blog es público, así que los esquemas no llevan direcciones IP, puertos, nombres internos ni identificadores. No es que esconderlos haga seguro el homelab, pero
 tampoco hay motivo para dar el mapa hecho. Para el día a día tengo una documentación privada con
 todo el detalle.
 
@@ -291,3 +291,8 @@ mismo sitio que el servidor, un incendio o un robo se lo llevan todo.
 > ℹ Actualización (11/12/2026): esquemas al día. Entra [Zabbix](/blog/zabbix-monitorizacion-homelab/)
 > como monitorización y se retira el túnel de Cloudflare, que llevaba meses sin publicar nada.
 > Ese mismo día se retira también Uptime Kuma: Zabbix ya hacía todo lo suyo.
+
+> ℹ Actualización (23/12/2026): al cambiar de operador la línea quedó detrás de un CG-NAT y
+> WireGuard dejó de recibir conexiones y lo he retirado. Ahora entro con [Tailscale](/blog/tailscale-acceso-remoto-cg-nat/),
+> que sale desde un contenedor propio, y el router ya no tiene ningún puerto abierto. Los esquemas
+> ya lo reflejan.

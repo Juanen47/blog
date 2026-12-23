@@ -116,3 +116,7 @@ Cuando me conecto desde fuera:
 6. Puedo acceder a Proxmox, AdGuard, SSH a cualquier LXC, lo que necesite
 
 Sin VPN activa, desde Internet no hay forma de llegar a nada de eso.
+
+> ℹ Actualización (23/12/2026): al pasar a Digi la línea quedó detrás de un CG-NAT y este
+> montaje dejó de recibir conexiones desde fuera y lo he retirado. Ahora entro
+> con [Tailscale](/blog/tailscale-acceso-remoto-cg-nat/), que no necesita puertos abiertos.
