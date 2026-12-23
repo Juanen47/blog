@@ -53,8 +53,8 @@ Dos funciones son las que lo convierten en un sustituto de la VPN de casa:
 ## El diseño
 
 - **Un contenedor solo para Tailscale.** Un Debian 13 sin privilegios con 512 MB de RAM, sin SSH
-  y con el dispositivo `/dev/net/tun` pasado desde Proxmox. No lo he mezclado con WireGuard, que
-  se queda instalado y parado por si algún día contrato la IP pública.
+  y con el dispositivo `/dev/net/tun` pasado desde Proxmox. WireGuard, en cambio, lo he retirado:
+  sin IP pública no servía, y guardo una copia final por si algún día la contrato.
 - **Solo anuncia la red de casa.** Si en el futuro conecto el homelab con otra red, irá en otro
   contenedor y Tailscale no la anunciará. Así mis dispositivos personales nunca hacen de puente
   hacia redes que no son mías.
