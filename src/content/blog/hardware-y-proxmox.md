@@ -87,3 +87,6 @@ mejor organización y más flexibilidad sin añadir demasiada complejidad.
 Para un homelab que quieres mantener, escalar y del que quieres aprender, 
 merece la pena el paso extra.
 
+> ℹ Actualización (23/12/2026): la fibra ya no es de Movistar sino de Digi, con un router ZTE y la
+> línea detrás de un CG-NAT. El router no tiene ningún puerto abierto y el acceso remoto va por
+> [Tailscale](/blog/tailscale-acceso-remoto-cg-nat/).
