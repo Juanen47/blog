@@ -2,7 +2,7 @@
 pubDate: "2026-06-01"
 title: 'WireGuard — acceso remoto seguro a la LAN'
 tags: ["homelab", "wireguard", "vpn", "proxmox"]
-description: "Qué es WireGuard, cómo está instalado en el homelab y para qué lo uso realmente."
+description: "Qué es WireGuard, cómo lo monté en el homelab con Proxmox para entrar a la LAN desde fuera y por qué acabé sustituyéndolo por Tailscale."
 series: "El homelab desde cero"
 seriesOrder: 3
 ---

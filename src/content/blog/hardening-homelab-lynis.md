@@ -1,7 +1,8 @@
 ---
 title: "Hardening del homelab: auditando y securizando servicios expuestos a internet con Lynis"
+seoTitle: "Hardening del homelab con Lynis: auditoría y medidas reales"
 pubDate: 2026-08-19
-description: "Cómo audité con Lynis los LXCs expuestos de mi homelab en Proxmox, qué medidas apliqué en cada uno y cuánto mejoró el índice de seguridad. Guía práctica con comandos reales."
+description: "Cómo audité con Lynis los contenedores expuestos de mi homelab en Proxmox, qué medidas apliqué en cada uno y cuánto subió el índice. Con comandos reales."
 tags: ["seguridad", "proxmox", "lynis", "hardening", "linux", "homelab"]
 draft: false
 series: "El homelab desde cero"

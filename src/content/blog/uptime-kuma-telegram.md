@@ -1,7 +1,7 @@
 ---
 pubDate: 2026-06-01
 title: 'Uptime Kuma — monitorización con alertas a Telegram'
-tags: ["homelab", "uptime-kuma", "monitoring", "telegram"]
+tags: ["homelab", "uptime-kuma", "monitorización", "telegram"]
 description: "Cómo funciona Uptime Kuma en el homelab y cómo configurar las alertas a Telegram para saber en tiempo real si algo se cae."
 series: "El homelab desde cero"
 seriesOrder: 6

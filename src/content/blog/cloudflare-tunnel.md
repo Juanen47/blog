@@ -1,7 +1,8 @@
 ---
 pubDate: 2026-06-01
 title: 'Cloudflare Tunnel — exposición segura sin abrir puertos'
-tags: ["homelab", "cloudflare", "tunnel", "seguridad", "networking"]
+seoTitle: "Cloudflare Tunnel: publicar servicios sin abrir puertos"
+tags: ["homelab", "cloudflare", "tunnel", "seguridad", "redes"]
 description: "Por qué migré a Cloudflare y cómo el túnel Cloudflared permite exponer servicios a Internet sin abrir un solo puerto en el router."
 ---
 

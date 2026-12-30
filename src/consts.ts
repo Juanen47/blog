@@ -10,7 +10,7 @@ export const SITE = {
 
 export const SITE_TITLE = 'Blog de homelab, Proxmox y ciberseguridad · Juan Enrique López';
 export const SITE_DESCRIPTION =
-  'Guías prácticas de un administrador de sistemas: Proxmox, redes, Cloudflare Tunnel, WireGuard, servicios self-hosted y hardening, con la configuración real de mi homelab.';
+  'Guías de un administrador de sistemas: Proxmox, redes, VPN, monitorización, copias y hardening, con la configuración real de mi homelab y sus fallos.';
 
 // Autor para JSON-LD: el mismo Person que publica jelopez.link.
 export const AUTHOR_LD = {

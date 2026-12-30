@@ -1,8 +1,9 @@
 ---
 pubDate: "2026-10-21"
 title: 'Nextcloud — mi propia nube en el homelab en lugar de pagar más iCloud'
+seoTitle: "Nextcloud en Proxmox: mi nube personal en vez de iCloud"
 tags: ["homelab", "nextcloud", "proxmox", "backups", "wireguard", "seguridad"]
-description: "Cómo he montado Nextcloud en un LXC con ProxMenux, con los datos en un SSD externo, accesible solo desde casa y por WireGuard, con 2FA y backups diarios. Y los errores que cometí por el camino."
+description: "Nextcloud en un LXC de Proxmox con los datos en un SSD externo, accesible solo desde casa o por VPN, con 2FA y copias diarias. Y los errores que cometí."
 series: "El homelab desde cero"
 seriesOrder: 8
 ---
