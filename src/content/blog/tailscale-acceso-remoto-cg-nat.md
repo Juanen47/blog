@@ -2,9 +2,14 @@
 pubDate: "2026-12-23"
 title: 'Tailscale: acceso remoto al homelab detrás de un CG-NAT'
 tags: ["homelab", "tailscale", "wireguard", "vpn", "redes", "proxmox"]
-description: "Al cambiar de operador la línea quedó detrás de un CG-NAT y WireGuard dejó de funcionar desde fuera. Cómo lo he resuelto con Tailscale en un contenedor propio, sin abrir ni un puerto en el router."
+description: "Al cambiar de operador la línea quedó tras un CG-NAT y WireGuard dejó de funcionar. Cómo lo resolví con Tailscale en un contenedor, sin abrir puertos."
 series: "El homelab desde cero"
 seriesOrder: 14
+summary:
+  - "Tras cambiar de operador, WireGuard dejó de recibir conexiones: la WAN del router estaba en 100.64.0.0/10, el rango del CG-NAT."
+  - "Con CG-NAT abrir puertos no sirve; la salida es una IP pública de pago o una VPN que inicie la conexión desde dentro."
+  - "Tailscale corre en un contenedor sin privilegios que solo anuncia la red de casa y hace de exit node, con DNS dividido y 2FA en la cuenta."
+  - "Resultado: el router no tiene ningún puerto abierto y entro a todo desde el móvil como si estuviera en casa."
 ---
 
 Hasta ahora entraba al homelab desde fuera con [WireGuard](/blog/wireguard-acceso-remoto/): un

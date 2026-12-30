@@ -1,8 +1,9 @@
 ---
 pubDate: "2026-10-26"
 title: 'Jellyfin — películas y series en el homelab, compartiendo carpeta con Nextcloud'
+seoTitle: "Jellyfin en Proxmox: películas y series en el homelab"
 tags: ["homelab", "jellyfin", "nextcloud", "proxmox", "lxc"]
-description: "Cómo he montado Jellyfin en un LXC con la gráfica del NUC, leyendo la misma carpeta del SSD externo que Nextcloud usa para subir los archivos, cómo he repartido el disco y los tres tropiezos del camino."
+description: "Jellyfin en un LXC con la gráfica del NUC, compartiendo con Nextcloud la carpeta del SSD externo: cómo repartí el disco y los tres tropiezos del camino."
 series: "El homelab desde cero"
 seriesOrder: 9
 ---

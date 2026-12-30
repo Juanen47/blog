@@ -1,10 +1,16 @@
 ---
 pubDate: "2026-11-02"
 title: 'Copia fuera de casa — restic cifrado en Cloudflare R2, por 0 €'
-tags: ["homelab", "backup", "restic", "cloudflare", "proxmox", "nextcloud"]
-description: "Cómo he sacado de casa los datos de Nextcloud y las copias de los contenedores: restic cifrado en Cloudflare R2 dentro del plan gratuito, con retención, verificación mensual, avisos y una restauración probada."
+seoTitle: "Copia fuera de casa con restic y Cloudflare R2, gratis"
+tags: ["homelab", "backups", "restic", "cloudflare", "proxmox", "nextcloud"]
+description: "Nextcloud y las copias de los contenedores fuera de casa con restic cifrado en Cloudflare R2, gratis: retención, verificación, avisos y restauración probada."
 series: "El homelab desde cero"
 seriesOrder: 12
+summary:
+  - "Faltaba la copia fuera de casa de la regla 3-2-1: todo vivía en el mismo SSD externo."
+  - "Solo sale lo que no se puede reponer: archivos y base de datos de Nextcloud, configuración del host y una copia semanal de cada contenedor."
+  - "restic cifra y deduplica en Cloudflare R2; cabe en el plan gratuito, con avisos por Healthchecks.io."
+  - "La restauración se probó byte a byte desde el primer día: un backup sin restaurar no es un backup."
 ---
 
 Hasta hoy, el homelab tenía un fallo de base que llevaba arrastrando desde que monté

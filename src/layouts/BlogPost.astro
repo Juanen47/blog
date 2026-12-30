@@ -24,12 +24,15 @@ type Props = CollectionEntry<'blog'>['data'] & {
   seriesInfo?: SeriesInfo;
 };
 
-const { title, description, pubDate, updatedDate, heroImage, tags, headings = [], readingTime, wordCount, newer, older, related = [], seriesInfo } = Astro.props;
+const { title, seoTitle, summary = [], description, pubDate, updatedDate, heroImage, tags, headings = [], readingTime, wordCount, newer, older, related = [], seriesInfo } = Astro.props;
 const partIndex = seriesInfo ? seriesInfo.parts.findIndex((p) => p.current) : -1;
 const nextPart = seriesInfo && partIndex >= 0 ? seriesInfo.parts[partIndex + 1] : undefined;
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const slug = Astro.url.pathname.split('/').filter(Boolean).pop() ?? '';
 const url = new URL(Astro.url.pathname, Astro.site).href;
+// Título del <title>: el corto para buscadores si existe, y la marca solo si cabe en ~60 caracteres.
+const headTitle = seoTitle ?? title;
+const fullTitle = `${headTitle} · jelopez.link`.length <= 60 ? `${headTitle} · jelopez.link` : headTitle;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -39,6 +42,7 @@ const jsonLd = {
       '@id': `${url}#post`,
       headline: title,
       description,
+      ...(summary.length ? { abstract: summary.join(' ') } : {}),
       url,
       mainEntityOfPage: url,
       datePublished: pubDate.toISOString(),
@@ -72,7 +76,7 @@ const jsonLd = {
 <html lang="es">
   <head>
     <BaseHead
-      title={`${title} · jelopez.link`}
+      title={fullTitle}
       description={description}
       image={heroImage}
       type="article"
@@ -107,6 +111,14 @@ const jsonLd = {
               </ul>
             )}
           </header>
+          {summary.length > 0 && (
+            <aside class="essentials" aria-labelledby="essentials-title">
+              <p class="essentials-title" id="essentials-title">Lo esencial</p>
+              <ul>
+                {summary.map((s) => <li>{s}</li>)}
+              </ul>
+            </aside>
+          )}
           {seriesInfo && (
             <details class="series-box">
               <summary>
@@ -366,6 +378,17 @@ const jsonLd = {
   .author-box p { font-size: 0.95rem; }
   .author-box .author-name { font-weight: 650; color: var(--text); margin-bottom: 0.2rem; }
   .author-box .author-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; margin-top: 0.6rem; font-size: 0.92rem; font-weight: 600; }
+
+  .essentials {
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.2rem 1.05rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+  }
+  .essentials-title { font-weight: 750; font-stretch: var(--wide); color: var(--text); margin-bottom: 0.45rem; }
+  .essentials ul { margin: 0; padding-left: 1.15rem; display: grid; gap: 0.4rem; color: var(--text-2); font-size: 0.97rem; line-height: 1.55; }
+  .essentials li::marker { color: var(--accent); }
 
   .series-box {
     margin: 0 0 2rem;

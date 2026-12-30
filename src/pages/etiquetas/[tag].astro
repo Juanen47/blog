@@ -26,7 +26,7 @@ const n = posts.length === 1 ? '1 artículo' : `${posts.length} artículos`;
 <!doctype html>
 <html lang="es">
   <head>
-    <BaseHead title={`Artículos sobre ${tag} · blog.jelopez.link`} description={`${n} sobre ${tag} en el blog de homelab de Juan Enrique López: guías prácticas con la configuración real.`} />
+    <BaseHead title={`Artículos sobre ${tag} · blog.jelopez.link`} description={`${n} sobre ${tag} en el blog de homelab de Juan Enrique López: guías prácticas con la configuración real.`} noindex={posts.length < 2} />
   </head>
   <body>
     <Header />

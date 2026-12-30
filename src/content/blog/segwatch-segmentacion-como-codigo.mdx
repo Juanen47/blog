@@ -1,8 +1,14 @@
 ---
 pubDate: "2026-11-20"
 title: 'segwatch: comprobar que la segmentación de red sigue siendo la que crees'
+seoTitle: "segwatch: segmentación de red como código, en Go"
 tags: ["segwatch", "redes", "seguridad", "vlan", "go", "open source"]
-description: "He escrito segwatch, una herramienta open source que prueba sin parar que cada VLAN solo llega a donde debe: una política en YAML, sondas en cada red, avisos cuando algo cambia, informe para auditorías y soporte de IPv6."
+description: "segwatch, una herramienta open source que comprueba sin parar que cada VLAN solo llega a donde debe: política en YAML, sondas, avisos, informes e IPv6."
+summary:
+  - "Las reglas de firewall cambian y casi nadie comprueba que las VLAN siguen aisladas como se diseñaron."
+  - "segwatch describe la segmentación en YAML y unas sondas en cada red prueban TCP, UDP e ICMP contra un respondedor."
+  - "Avisa por ntfy, webhook o Healthchecks, genera un informe HTML para auditorías y exporta a Prometheus y Checkmk."
+  - "Es open source, en Go, con TLS 1.3 fijado por huella entre controlador y sondas, y soporte de IPv6."
 ---
 
 Separar la red en VLAN es de lo primero que se hace para contener un incidente: la wifi de

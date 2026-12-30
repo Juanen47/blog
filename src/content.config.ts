@@ -7,7 +7,11 @@ const blog = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      description: z.string(),
+      // Título para buscadores si `title` pasa de ~60 caracteres (Google corta el resto).
+      seoTitle: z.string().max(60).optional(),
+      description: z.string().max(160),
+      // «Lo esencial»: 3 o 4 frases que resumen el artículo, arriba del todo.
+      summary: z.array(z.string()).max(5).optional(),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
       heroImage: z.optional(image()),

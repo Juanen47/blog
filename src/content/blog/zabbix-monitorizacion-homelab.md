@@ -1,10 +1,16 @@
 ---
 pubDate: "2026-12-11"
 title: 'Zabbix en el homelab: agentes, Proxmox por API y una falsa alarma de memoria'
+seoTitle: "Zabbix en el homelab: agentes, Proxmox por API y Telegram"
 tags: ["homelab", "zabbix", "monitorización", "proxmox", "lxc", "telegram"]
-description: "Cómo he montado Zabbix 7.0 LTS en un contenedor del homelab: alta automática de servidores, Proxmox vigilado por API, un dashboard propio, avisos por Telegram y por qué seis contenedores decían estar al 97 % de memoria sin estarlo."
+description: "Zabbix 7.0 LTS en el homelab: alta automática de agentes, Proxmox vigilado por API, dashboard propio, avisos a Telegram y una falsa alarma de memoria."
 series: "El homelab desde cero"
 seriesOrder: 13
+summary:
+  - "Zabbix 7.0 LTS en un contenedor propio, accesible solo desde casa o por VPN."
+  - "Los agentes se dan de alta solos y Proxmox se vigila por su API, todo configurado por API para que sea reproducible."
+  - "Seis contenedores marcaban 97 % de memoria sin estarlo: en un LXC el agente mezcla la memoria del contenedor con la del host."
+  - "Lo arreglé con una plantilla mínima que calcula la memoria real desde /proc/meminfo del contenedor."
 ---
 
 Hasta ahora el homelab se vigilaba con [Uptime Kuma](/blog/uptime-kuma-telegram/) (¿responde
